@@ -1,0 +1,10 @@
+# Weekly dependency update PRs. No auto-merge: every PR waits for a person.
+# This repository holds manifests and docs only (no package.json), so the only ecosystem to watch is the Actions used by the check.
+# The MCP SDK itself (@modelcontextprotocol/*) is updated in the server's own repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

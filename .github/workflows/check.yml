@@ -1,0 +1,27 @@
+# Runs on every pull request (Dependabot's too): every JSON manifest must parse and server.json must keep its required fields.
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifests parse and server.json is complete
+        run: |
+          node -e '
+          const fs = require("fs"), path = require("path");
+          const files = [];
+          (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { if (f.name === ".git") continue; const p = path.join(d, f.name); f.isDirectory() ? walk(p) : p.endsWith(".json") && files.push(p); } })(".");
+          for (const f of files) JSON.parse(fs.readFileSync(f, "utf8"));
+          const s = JSON.parse(fs.readFileSync("server.json", "utf8"));
+          for (const k of ["name", "title", "description", "version", "remotes"]) if (!s[k]) throw new Error("server.json: missing " + k);
+          if (s.description.length > 100) throw new Error("server.json: description over 100 characters");
+          if (!/^\d+\.\d+\.\d+$/.test(s.version)) throw new Error("server.json: bad version");
+          console.log("ok:", files.length, "JSON files,", s.name, s.version);
+          '
