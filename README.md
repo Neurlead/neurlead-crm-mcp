@@ -17,7 +17,7 @@ NeurLead is a CRM and AI dispatcher for home-service companies: handyman, cleani
 ## You stay in control
 - You sign in to your own workspace as its owner; the AI reaches that workspace only.
 - For each area you choose whether the AI has no access, can look, or can change.
-- Messages to customers start in "suggest only" mode: the AI drafts, a person sends.
+- A new connection has full access unless you change it: an ordinary text to a customer goes out as soon as you say yes in your AI chat. Switch to "suggest only" mode if you want drafts that a person sends.
 - Recording an outside payment, voiding invoices or estimates, booking visits, starting a campaign, and changing prices or setup after go-live always wait for a person.
 - Sensitive topics (refunds, cancellations, complaints, damage, contracts, card numbers) always go to a person.
 - Every request is written to an audit log in your workspace; you can disconnect the AI at any moment.
